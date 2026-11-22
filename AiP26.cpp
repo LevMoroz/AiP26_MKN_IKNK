@@ -4,8 +4,6 @@
  */
 #include <iostream>
 #include <cstdlib>
-//#include <cstdio>
-//#include <cstdarg>
 
 using std::cin;
 using std::cout;
@@ -127,6 +125,8 @@ int main()
         /** Задайте массивы для проверки и проверьте результат работы функции */
         int a[5] = { 1, 2, 3, -4, 5 };
         int ma = min(a, 5); // -4, ok
+
+        *my_min(a, 5) = 11; // ok
 
         int n = 10, m = 12;
         int** ad = new int*[n];
@@ -434,9 +434,9 @@ int main()
      */
     {
         int nN1=5, nN2=11, nN3=4, nN4=7, nN5=-1;
-        // var_args(nN1, 0); 
-        // var_args(nN1, nN2, 0); 
-        // var_args(nN1, nN2, nN3, nN4, nN5, 0); 
+        var_args(nN1, 0); 
+        var_args(nN1, nN2, 0); 
+        var_args(nN1, nN2, nN3, nN4, nN5, 0);
     }
 
     /**
@@ -449,9 +449,10 @@ int main()
 
     {
         int nN1=5, nN2=11, nN3=4, nN4=7, nN5=-1;
-        // VAR_ARGS(nN1); 
-        // VAR_ARGS(nN1, nN2); 
-        // VAR_ARGS(nN1, nN2, nN3, nN4, nN5); 
+        cout << endl;
+        VAR_ARGS(nN1); 
+        VAR_ARGS(nN1, nN2); 
+        VAR_ARGS(nN1, nN2, nN3, nN4, nN5); 
     }
 
     /**
@@ -463,6 +464,7 @@ int main()
      *
      * `*my_min(параметры) = 0;`
      */
+    // VVV
 
     return 0;
 }

@@ -1,5 +1,9 @@
 #include <cassert>
 #include <iostream>
+#include <cstdarg>
+
+using std::cout;
+using std::endl;
 
 #include "other.h"
 
@@ -103,8 +107,8 @@ void print_array(const int* a, int len)
 {
 	assert(a && len >= 0);
 	for (int i = 0; i < len; ++i)
-		std::cout << a[i] << ' ';
-	std::cout << std::endl;
+		cout << a[i] << ' ';
+	cout << endl;
 }
 
 int add_unique(int*& arr, int& len, int new_value)
@@ -201,4 +205,40 @@ int decode32(const char* encoded_data, int encoded_size, char* dst)
 	}
 
 	return 0;
+}
+
+void var_args(int n1, ...)
+{
+	if (n1 == 0)
+		cout << 0 << endl;
+	else
+	{
+		int total = 1;
+		va_list p;
+		va_start(p, n1);
+
+		while (va_arg(p, int) != 0)
+			++total;
+
+		cout << total << endl;
+		cout << "    " << n1 << ' ';
+		va_start(p, n1);
+		for (int i = 0; i < total - 1; ++i)
+			cout << va_arg(p, int) << ' ';
+		cout << endl;
+		va_end(p);
+	}
+}
+
+int* my_min(int* a, int len)
+{
+	assert(len > 0 && a);
+
+	int* mp = a;
+
+	for (int i = 1; i < len; ++i)
+		if (a[i] < *mp)
+			mp = a + i;
+
+	return mp;
 }

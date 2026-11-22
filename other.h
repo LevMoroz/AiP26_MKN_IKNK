@@ -24,3 +24,8 @@ int encoded32_size(int raw_size);
 int decoded32_size(int encode_size);
 int encode32(const char* raw_data, int raw_size, char* dst);
 int decode32(const char* encoded_data, int encoded_size, char* dst);
+
+void var_args(int n1, ...);
+#define VAR_ARGS(...) var_args(__VA_ARGS__, 0);
+
+int* my_min(int* a, int len);
