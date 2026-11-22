@@ -130,3 +130,75 @@ int sumN(int n)
 	assert(n > 0);
 	return n != 1 ? n + sumN(n - 1) : 1;
 }
+
+int encoded32_size(int raw_size)
+{
+	return (raw_size * 8 + 4) / 5;
+}
+
+int decoded32_size(int encode_size)
+{
+	return encode_size * 5 / 8;
+}
+
+const static char alp[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456";
+
+inline static int get_bit(const char* data, int raw_size , int n)
+{
+	return n < raw_size * 8 ? (data[n / 8] >> 7 - n % 8) & 1 : 0;
+}
+
+int encode32(const char* raw_data, int raw_size, char* dst)
+{
+	if (!raw_data || raw_size <= 0 || !dst)
+		return 1;
+
+	int cur_bit = 0;
+	for (int i = 0; i < encoded32_size(raw_size); ++i)
+	{
+		int cur_char = 0;
+		for (int j = 0; j < 5; ++j)
+			cur_char |= get_bit(raw_data, raw_size, cur_bit++) << 4 - j;
+
+		dst[i] = alp[cur_char];
+	}
+
+	return 0;
+}
+
+inline static void set_bit(char* data, int len, int pos, int bit)
+{
+	if (pos < len * 8)
+	{
+		data[pos / 8] &= ~(1u << 7 - pos % 8);
+		data[pos / 8] |= bit << 7 - pos % 8;
+	}
+}
+
+int decode32(const char* encoded_data, int encoded_size, char* dst)
+{
+	if (!encoded_data || encoded_size <= 0 || !dst)
+		return 1;
+
+	for (int i = 0; i < encoded_size; ++i)
+		if (!(65 <= encoded_data[i] && encoded_data[i] <= 90 || 49 <= encoded_data[i] && encoded_data[i] <= 54))
+			return 2;
+
+	int cur_bit = 0;
+	int len = decoded32_size(encoded_size);
+	for (int i = 0; i < encoded_size; ++i)
+	{
+		int cur_i;
+		for (int j = 0; j < 32; ++j)
+			if (alp[j] == encoded_data[i])
+			{
+				cur_i = j;
+				break;
+			}
+
+		for (int j = 0; j < 5; ++j)
+			set_bit(dst, len, cur_bit++, (cur_i >> 4 - j) & 1);
+	}
+
+	return 0;
+}

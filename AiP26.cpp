@@ -362,6 +362,61 @@ int main()
      * после чего декодируйте их. Декодированные строки должны совпадать с
      * изначальными.
      */
+    {
+        // Вообще в этом задании словно перепутан смысл...
+        // Ограничение необходимое: декодируем полностью корректно только закодированные до того данные)
+
+        char rd[2];
+        rd[0] = 0x1E;
+        rd[1] = 0x47;
+        int n = encoded32_size(2);
+        char* r = new char[n];
+
+        encode32(rd, 2, r);
+
+        for (int i = 0; i < n; ++i)
+            cout << r[i];
+        cout << endl;
+
+        int n2 = decoded32_size(n);
+        char* r2 = new char[n2];
+
+        decode32(r, n, r2);
+
+        for (int i = 0; i < n2; ++i)
+            cout << std::hex << std::uppercase << (int)r2[i];
+        cout << std::dec << std::nouppercase << endl;
+        
+        delete[] r;
+        delete[] r2;
+        // 2
+        {
+            char rd[3];
+            rd[0] = 0x12;
+            rd[1] = 0x34;
+            rd[2] = 0x56;
+            int n = encoded32_size(3);
+            char* r = new char[n];
+
+            encode32(rd, 3, r);
+
+            for (int i = 0; i < n; ++i)
+                cout << r[i];
+            cout << endl;
+
+            int n2 = decoded32_size(n);
+            char* r2 = new char[n2];
+
+            decode32(r, n, r2);
+
+            for (int i = 0; i < n2; ++i)
+                cout << std::hex << std::uppercase << (int)r2[i];
+            cout << std::dec << std::nouppercase << endl;
+
+            delete[] r;
+            delete[] r2;
+        }
+    }
 
     /**
      * Задание 8. Функции и макросы с переменным числом параметров.

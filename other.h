@@ -19,3 +19,8 @@ void print_array(const int* a, int len);
 int add_unique(int*& arr, int& len, int new_value);
 
 int sumN(int n);
+
+int encoded32_size(int raw_size);
+int decoded32_size(int encode_size);
+int encode32(const char* raw_data, int raw_size, char* dst);
+int decode32(const char* encoded_data, int encoded_size, char* dst);
