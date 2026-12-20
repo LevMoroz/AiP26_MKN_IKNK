@@ -4,9 +4,12 @@
  */
 
 #include <iostream>
- //#include <cstdio>
+#include <cstdio>
+#include <cmath>
 #include "other.h"
+#include "matrix.h"
 
+Book global_book;
 
 int main()
 {
@@ -20,8 +23,11 @@ int main()
      /**
       * Задание 1.1.
       *
-      * С помощью функции scanf сформирйуте три коэффициента: A,B,C.
+      * С помощью функции scanf сформируйте три коэффициента: A,B,C.
       */
+
+    int a, b, c;
+    scanf("%d %d %d", &a, &b, &c);
 
       /**
        * Задание 1.2.
@@ -29,6 +35,16 @@ int main()
        * Выведите (красиво!) таблицу значений y=A*x*x + B*x + C при изменении x в
        * диапазоне -2 до +2 с шагом 0.5
        */
+
+    for (float x = -2; x <= 2; x += 0.5)
+        printf("| %7.1f ", x);
+
+    printf("\n");
+
+    for (float x = -2; x <= 2; x += 0.5)
+        printf("| %7.1f ", a * x * x + b * x + c);
+
+    printf("\n");
 
        /**
         * Задание 2. Указатели на функции.
@@ -60,6 +76,40 @@ int main()
          * - предусмотрите возможность ввода непредусмотренного знака операции.
          */
 
+    double d1, d2;
+    char op;
+    double (*f)(double, double);
+
+    while (true)
+    {
+        if (!scanf("%lf %c %lf", &d1, &op, &d2))
+            break;
+
+        switch (op)
+        {
+        case '+':
+            f = add;
+            break;
+        case '-':
+            f = sub;
+            break;
+        case '*':
+            f = mul;
+            break;
+        case '/':
+            f = div;
+            break;
+        case '^':
+            f = pow;
+            break;
+        default:
+            printf("unsupported operator, try again...\n");
+            continue;
+        }
+
+        printf("result: %lf\n", f(d1, d2));
+    }
+
          /**
           * Задание 2.2. Указатель на функцию в качестве аргумента.
           *
@@ -88,15 +138,20 @@ int main()
            * Используйте эти функции в функции сортировки.
            */
     {
-        // int nAr[]=...   //массив для сортировки
-        // int nTotal=...          //количество элементов в массиве 
+        int nAr[] = { 5, 5, 4, 3, 2, 1, 0 }; //массив для сортировки
+        int nTotal = 7; //количество элементов в массиве 
 
         /** Печать исходного массива */
+        for (int i = 0; i < nTotal; ++i)
+            printf("%d ", nAr[i]);
+        printf("\n");
 
-        // sort(reinterpret_cast<char*>(&nAr[0]), nTotal, sizeof(int), 
-        //      SwapInt, CmpInt);
+        sort(reinterpret_cast<char*>(&nAr[0]), nTotal, sizeof(int), swap_int, cmp_int);
 
         /** Печать результатов сортировки */
+        for (int i = 0; i < nTotal; ++i)
+            printf("%d ", nAr[i]);
+        printf("\n");
     }
 
     /**
@@ -105,6 +160,21 @@ int main()
      * По аналогии с заданием 2.2.1 напишите функцию swap_double и cmp_double,
      * и вызовите функцию sort для сортировки вещественных значений.
      */
+    
+    {
+        double nAr[] = { 1.1, 1.09, 1.099, 1.0899, 1.1, 1.0888};
+        int nTotal = 6; 
+
+        for (int i = 0; i < nTotal; ++i)
+            printf("%lf ", nAr[i]);
+        printf("\n");
+
+        sort(reinterpret_cast<char*>(&nAr[0]), nTotal, sizeof(double), swap_double, cmp_double);
+
+        for (int i = 0; i < nTotal; ++i)
+            printf("%lf ", nAr[i]);
+        printf("\n");
+    }
 
      /**
       * Задание 2.2.3.
@@ -115,7 +185,18 @@ int main()
       */
 
     {
-        const char* arStr[] = { "QQQ", "SDF", "ABC" };
+        const char* arStr[] = { "QQQ", "SDF", "ABC", "QWERTY", "12"};
+        int nTotal = 5;
+
+        for (int i = 0; i < nTotal; ++i)
+            printf("%s ", arStr[i]);
+        printf("\n");
+
+        sort(reinterpret_cast<char*>(&arStr[0]), nTotal, sizeof(char*), swap_str, cmp_str);
+
+        for (int i = 0; i < nTotal; ++i)
+            printf("%s ", arStr[i]);
+        printf("\n");
     }
 
     /**
@@ -137,6 +218,20 @@ int main()
      * после чего вызовите функцию для какого-нибудь массива.
      */
 
+    {
+        void (*fs[])(int*, int) = { print_max, print_min, sort_asc, sort_desc };
+        const char* descr[] = { "1 - print_max", "2 - print_min", "3 - sort_asc", "4 - sort_desc" };
+
+        printf("%s\n%s\n%s\n%s\nyour choice: ", descr[0], descr[1], descr[2], descr[3]);
+        int c;
+        scanf("%d", &c);
+
+        int a[] = { 5, 3, 2, 1, 4 };
+        int n = 5;
+
+        fs[c - 1](a, n);
+    }
+
      /**
       * Задание 2.4. Метод прямоугольников.
       *
@@ -153,6 +248,15 @@ int main()
       * Проверьте функцию на разных вещественных функциях (линейных, параболах,
       * exp, sin) и сравните полученные результаты с теоретическими.
       */
+
+    {
+        double r1 = integrate(abs, -1, 1, 1000); // -> 1
+        double r2 = integrate(sqrt, 0, 9, 1000); // -> 18
+        double r3 = integrate(cbrt, -10, 10, 1000); // -> 0
+        double r4 = integrate(exp, -10, 0, 1000); // -> 1
+        double r5 = integrate(sin, -10, 10, 1000); // -> 0
+        // ok!
+    }
 
       /**
        * Задание 3. Структуры С.
@@ -186,6 +290,11 @@ int main()
           * Подумайте: от чего зависит объем выделяемой памяти?
           */
 
+    // Глобальная - 32 байта, инициализация нулями
+    Book local_book; // 32 байта, мусор
+    static Book static_book; // 32 б, инициализация нулями
+    Book* dynamic_book = new Book; // 32б + 8б на указатель + служебная информация, мусор
+
           /**
            * Задание 3.1.3.
            *
@@ -194,6 +303,11 @@ int main()
            * Замечание: если для хранения строки используется массив, необходимо
            * предусмотреть "защиту" от выхода за границы массива.
            */
+
+    initBook(global_book, "VIM", "Tolstoy", "The longest roman...", 1899, Genre::DRAMA);
+    initBook(local_book, "End and again begin", "Gumilev", "Civilisation history...", 1963, Genre::HISTORICAL);
+    initBook(static_book, "Captain's daughter", "Pushkin", "The best classic roman...", 1825, Genre::DRAMA);
+    initBook(*dynamic_book, "Holms", "Artur Conan Doyl", "Famous detective...", 1879, Genre::OTHER);
 
            /**
             * Задание 3.1.4.
@@ -204,6 +318,8 @@ int main()
             *
             * Для вывода на консоль используйте функцию стандартной библиотеки printf.
             */
+
+    printBook(local_book);
 
             /**
              * Задание 3.1.5.
@@ -219,6 +335,14 @@ int main()
              * Кроме этого необходимо проверить и ошибки другого рода: программа
              * ожидает число, а пользователь ввел случайно букву.
              */
+
+    inputBook(*dynamic_book);
+    printBook(*dynamic_book);
+
+    closeBook(global_book);
+    closeBook(local_book);
+    closeBook(static_book);
+    closeBook(*dynamic_book);
 
              /**
               * Задание 3.2. Матричные операции.
@@ -281,6 +405,34 @@ int main()
                   * Фибоначчи: 1 и 0. Выполняйте эту формулу итеративно и выведите первые 40
                   * чисел Фибоначчи.
                   */
+
+    Matrix C;
+    m_id(C, 2);
+    m_set(C, 1, 1, 0.0);
+    m_set(C, 0, 1, 1.0);
+    m_set(C, 1, 0, 1.0);
+
+    Matrix F;
+    m_zero(F, 2, 1);
+    m_set(F, 0, 0, 1.0);
+    
+    Matrix R;
+    m_zero(R, 2, 1);
+
+    printf("0 1 ");
+
+    for (int i = 0; i < 38; ++i)
+    {
+        m_mult(C, F, R);
+        printf("%.0lf ", m_get(R, 0, 0));
+        m_set(F, 0, 0, m_get(R, 0, 0));
+        m_set(F, 1, 0, m_get(R, 1, 0));
+    }
+    printf("\n"); // ok!!!
+
+    m_free(C);
+    m_free(F);
+    m_free(R);
 
     return 0;
 }
