@@ -1,4 +1,7 @@
-﻿/**
+﻿#include "book.h"
+#include "darray.h"
+
+/**
  * Практическое занятие №6. Консольное приложение.
  *
  * Темы:
@@ -150,6 +153,14 @@ int main() {
             * Обработайте ошибки связанные с выбором несуществующего файла или файла с
             * неверным форматом.
             */
+
+    darray d;
+    initDarray(d);
+
+    printDarray(d);
+    addBook(d);
+    addBook(d);
+    printDarray(d);
 
     return 0;
 }
