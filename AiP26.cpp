@@ -161,7 +161,7 @@ int main() {
     darray d;
     initDarray(d);
 
-    int (*func[])(darray& d) = { printDarray, addBook, deleteBook, updateBook, fprintDarray, finputDarray, sort };
+    int (*func[])(darray& d) = { printDarray, addBook, deleteBook, updateBook, fprintDarray, finputDarray, sort, findPopularGenre, selectGenre };
 
 
     printf("Welcome to the library!\n");
@@ -175,11 +175,13 @@ int main() {
             "4 - Save library to file\n"
             "5 - Load Library from file\n"
             "6 - Sort library by...\n"
-            "7 - exit\n"
+            "7 - Find most popular genre\n"
+            "8 - Select books by genre\n"
+            "9 - exit\n"
             "Your choice: "
         );
         int i;
-        if (!scanf("%d", &i) || i > 7 || i < 0)
+        if (!scanf("%d", &i) || i > 9 || i < 0)
         {
             getchar();
             printf("Not correct number of action, try again!\n");
@@ -187,7 +189,7 @@ int main() {
         }
         getchar();
 
-        if (i == 7)
+        if (i == 9)
             break;
 
         printf("\n");

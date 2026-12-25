@@ -22,3 +22,6 @@ int updateBook(darray& d);
 int deleteBook(darray& d);
 
 int sort(darray& d);
+
+int findPopularGenre(darray& d);
+int selectGenre(darray& d);

@@ -201,3 +201,44 @@ int sort(darray& d)
 	printf("Sort completed!\n");
 	return 0;
 }
+
+int findPopularGenre(darray& d)
+{
+	int cnt[6]{};
+
+	for (int i = 0; i < d.len; ++i)
+		++cnt[d.arr[i].genre];
+
+	int m = 5;
+	for (int i = 0; i < 6; ++i)
+		if (cnt[i] > cnt[m])
+			m = i;
+
+	printf("The most popular genre is... %s with %d books!\n", GenreName[m], cnt[m]);
+	return 0;
+}
+
+int selectGenre(darray& d)
+{
+	printf("Select genre: 0 - DRAMA\n1 - COMEDY\n2 - HISTORICAL\n3 - FANTASTIC\n4 - SCIENCE\n5 - OTHER\nYour choice: ");
+	int g;
+	if (!scanf("%d", &g) || g > 5 || g < 0)
+	{
+		getchar();
+		return 1;
+	}
+
+	getchar();
+	
+	int cnt = 0;
+	for (int i = 0; i < d.len; ++i)
+		if (d.arr[i].genre == g)
+		{
+			++cnt;
+			printf("%d. ", i);
+			printBook(d.arr[i]);
+		}
+
+	printf("All %d books!\n", cnt);
+	return 0;
+}
