@@ -36,3 +36,16 @@ int changeAuthor(Book& b);
 int changeDescr(Book& b);
 int changeYear(Book& b);
 int changeGenre(Book& b);
+
+void swapBook(Book& b1, Book& b2);
+
+int cmpBookNameAsc(const Book& b1, const Book& b2);
+int cmpBookNameDesc(const Book& b1, const Book& b2);
+int cmpBookAuthorAsc(const Book& b1, const Book& b2);
+int cmpBookAuthorDesc(const Book& b1, const Book& b2);
+int cmpBookDescrAsc(const Book& b1, const Book& b2);
+int cmpBookDescrDesc(const Book& b1, const Book& b2);
+int cmpBookYearAsc(const Book& b1, const Book& b2);
+int cmpBookYearDesc(const Book& b1, const Book& b2);
+int cmpBookGenreAsc(const Book& b1, const Book& b2);
+int cmpBookGenreDesc(const Book& b1, const Book& b2);

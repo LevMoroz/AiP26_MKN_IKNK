@@ -70,7 +70,7 @@ int inputBook(Book& b)
 
     printf("Input number of genre: 0 - DRAMA\n1 - COMEDY\n2 - HISTORICAL\n3 - FANTASTIC\n4 - SCIENCE\n5 - OTHER\nYour choice: ");
     int g;
-    if (!scanf("%d", &g) || g > 5 || g < 0)
+    if (flag || !scanf("%d", &g) || g > 5 || g < 0)
         flag = 1;
 
     getchar();
@@ -84,6 +84,9 @@ int inputBook(Book& b)
     }
 
     b = { n, a, d, y, (Genre)g };
+
+    printf("Book added: ");
+    printBook(b);
 
     return 0;
 }
@@ -172,4 +175,56 @@ int changeGenre(Book& b)
 
     b.genre = (Genre)g;
     return 0;
+}
+
+void swapBook(Book& b1, Book& b2)
+{
+    Book t = b1;
+    b1 = b2;
+    b2 = t;
+}
+
+int cmpBookNameAsc(const Book& b1, const Book& b2)
+{
+    return strcmp(b1.name, b2.name);
+}
+int cmpBookNameDesc(const Book& b1, const Book& b2)
+{
+    return strcmp(b2.name, b1.name);
+}
+
+int cmpBookAuthorAsc(const Book& b1, const Book& b2)
+{
+    return strcmp(b1.author, b2.author);
+}
+int cmpBookAuthorDesc(const Book& b1, const Book& b2)
+{
+    return strcmp(b2.author, b1.author);
+}
+
+int cmpBookDescrAsc(const Book& b1, const Book& b2)
+{
+    return strcmp(b1.descr, b2.descr);
+}
+int cmpBookDescrDesc(const Book& b1, const Book& b2)
+{
+    return strcmp(b2.descr, b1.descr);
+}
+
+int cmpBookYearAsc(const Book& b1, const Book& b2)
+{
+    return b1.year - b2.year;
+}
+int cmpBookYearDesc(const Book& b1, const Book& b2)
+{
+    return b2.year - b1.year;
+}
+
+int cmpBookGenreAsc(const Book& b1, const Book& b2)
+{
+    return b1.genre - b2.genre;
+}
+int cmpBookGenreDesc(const Book& b1, const Book& b2)
+{
+    return b2.genre - b1.genre;
 }

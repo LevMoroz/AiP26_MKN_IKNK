@@ -161,20 +161,39 @@ int main() {
     darray d;
     initDarray(d);
 
+    int (*func[])(darray& d) = { printDarray, addBook, deleteBook, updateBook, fprintDarray, finputDarray, sort };
+
+
+    printf("Welcome to the library!\n");
     while (true)
     {
-        printf("Welcome to the library! Choose action:\n"
+        printf("\nChoose action:\n"
             "0 - Print library\n"
             "1 - Add new book to library\n"
             "2 - Delete book from library by name\n"
-            "3 - Update book\n"
+            "3 - Update some book\n"
             "4 - Save library to file\n"
             "5 - Load Library from file\n"
-            "6 - sort\n"
+            "6 - Sort library by...\n"
             "7 - exit\n"
+            "Your choice: "
         );
-    }
+        int i;
+        if (!scanf("%d", &i) || i > 7 || i < 0)
+        {
+            getchar();
+            printf("Not correct number of action, try again!\n");
+            continue;
+        }
+        getchar();
 
+        if (i == 7)
+            break;
+
+        printf("\n");
+        if (func[i](d))
+            printf("Error, try again!\n");
+    }
 
 
     freeDarray(d);

@@ -8,14 +8,17 @@ struct darray
 	int cap;
 };
 
-void initDarray(darray& d);
+int initDarray(darray& d);
 
 int addBook(darray& d);
 int finputDarray(darray& d);
 
-void printDarray(const darray& d);
-int fprintDarray(const darray& d);
+int printDarray(darray& d);
+int fprintDarray(darray& d);
 
-void freeDarray(darray& d);
+int freeDarray(darray& d);
 
 int updateBook(darray& d);
+int deleteBook(darray& d);
+
+int sort(darray& d);
