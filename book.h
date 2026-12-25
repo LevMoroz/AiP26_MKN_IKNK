@@ -23,16 +23,16 @@ struct Book
 };
 
 void printBook(const Book& b);
-void fprintBook(FILE* f, const Book& b);
+int fprintBook(FILE* f, const Book& b);
 
-char* inputStr();
+char* inputStr(FILE* f = stdin);
 int inputBook(Book& b);
 int finputBook(FILE* f, Book& b);
 
 void freeBook(Book& b);
 
-void changeName(Book& b);
-void changeAuthor(Book& b);
-void changeDescr(Book& b);
+int changeName(Book& b);
+int changeAuthor(Book& b);
+int changeDescr(Book& b);
 int changeYear(Book& b);
 int changeGenre(Book& b);

@@ -1,4 +1,8 @@
-﻿#include "book.h"
+﻿#define _CRTDBG_MAP_ALLOC
+#include <stdlib.h>
+#include <crtdbg.h>
+
+#include "book.h"
 #include "darray.h"
 
 /**
@@ -157,10 +161,26 @@ int main() {
     darray d;
     initDarray(d);
 
-    printDarray(d);
-    addBook(d);
-    addBook(d);
-    printDarray(d);
+    while (true)
+    {
+        printf("Welcome to the library! Choose action:\n"
+            "0 - Print library\n"
+            "1 - Add new book to library\n"
+            "2 - Delete book from library by name\n"
+            "3 - Update book\n"
+            "4 - Save library to file\n"
+            "5 - Load Library from file\n"
+            "6 - sort\n"
+            "7 - exit\n"
+        );
+    }
 
+
+
+    freeDarray(d);
+
+    _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_FILE);
+    _CrtSetReportFile(_CRT_WARN, _CRTDBG_FILE_STDOUT);
+    _CrtDumpMemoryLeaks();
     return 0;
 }

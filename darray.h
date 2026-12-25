@@ -11,7 +11,11 @@ struct darray
 void initDarray(darray& d);
 
 int addBook(darray& d);
+int finputDarray(darray& d);
+
 void printDarray(const darray& d);
-void fprintDarray(const darray& d);
+int fprintDarray(const darray& d);
 
 void freeDarray(darray& d);
+
+int updateBook(darray& d);
